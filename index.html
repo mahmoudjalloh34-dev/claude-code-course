@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code course</title>
+<meta name="claude:search" content="A complete self-paced Claude Code course from zero to advanced, laid out as a metro line of 19 modules in four phases. Click a station to read fully explained lessons with examples, copy the commands, tick off lessons and exercises, and watch your progress fill the line. Includes a cheat sheet of commands and shortcuts and an 8-week schedule. A syllabus, curriculum, learning path or training tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#eef1f5);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e4e7ec,#232a35);--card:light-dark(#f6f7f9,#161b23);
+--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;font-weight:800;margin:0 0 8px}
+h3{font-size:19px;margin:28px 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{color:var(--mute);font-size:17px}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.meter{min-width:240px;flex:0 1 360px}
+.meter b{font-size:40px;font-weight:800;line-height:1}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.map{margin-top:28px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.row .ph{font-weight:800;font-size:15px;padding-top:6px}
+.row .ph small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{position:relative;display:flex;flex-wrap:wrap;gap:6px 0}
+.st{position:relative;flex:1 1 110px;max-width:180px;background:none;border:0;color:var(--ink);font:inherit;padding:0 4px 4px;cursor:pointer;text-align:center;min-height:44px}
+.st::before{content:"";position:absolute;left:0;right:0;top:15px;height:8px;background:var(--c)}
+.st .dot{position:relative;display:grid;place-items:center;margin:0 auto;width:38px;height:38px;border-radius:50%;background:var(--bg);border:6px solid var(--c);font-weight:800;font-size:14px}
+.st.done .dot{background:var(--c);color:#fff}
+.st .nm{display:block;font-size:13px;line-height:1.25;margin-top:6px}
+.st[aria-current=true] .nm{font-weight:800}
+.st[aria-current=true] .dot{outline:3px solid var(--ink);outline-offset:3px}
+.st:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.detail{border-top:8px solid var(--c,var(--ink))}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.goal{font-size:18px;font-weight:600}
+.why{background:var(--card);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:80ch}.why b{display:block;margin-bottom:6px}.why p:last-child{margin:0}
+.toc{display:flex;gap:8px;padding:4px 0 12px;margin-bottom:8px}.toc a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;white-space:nowrap}.toc a:hover{border-color:var(--c)}
+.lesson{border-top:1px solid var(--line);padding:22px 0 18px;max-width:80ch}
+.lh{display:flex;flex-direction:column;gap:2px}.ln{font-size:13px;font-weight:600;color:var(--mute)}.lesson h3{margin:0 0 10px;font-size:21px}
+.lb p{margin:0 0 12px}
+.exm{background:var(--card);border-radius:10px;margin:6px 0 14px;overflow:hidden}.exh{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 0 14px;font-size:13px;font-weight:600;color:var(--mute)}
+.exm pre{margin:0;padding:10px 14px 14px;font:14px/1.5 ui-monospace,Consolas,monospace}
+p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+.dn{display:inline-flex;gap:10px;align-items:center;cursor:pointer;min-height:44px;font-weight:600}
+.dn input{width:22px;height:22px;accent-color:var(--c)}
+.lesson.on .lh h3::after{content:"  ✓";color:var(--c)}
+h3.sec{font-size:22px;margin-top:34px}
+.ex ol{margin:0;padding:16px 18px 4px 38px}.ex li{margin-bottom:8px}.ex .dn{padding:0 18px 8px}
+.cmds{display:grid;gap:8px}
+.cmd{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:6px 6px 6px 14px}
+.cmd code{flex:1;font:14px/1.4 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
+.cmd small{display:block;color:var(--mute);font:13px Figtree,sans-serif}
+button.cp,.nav button{font:inherit;font-weight:600;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button.cp{min-height:36px;font-size:14px;flex:none}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ex{border:3px solid var(--c);border-radius:12px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+td code{font:14px ui-monospace,Consolas,monospace;white-space:nowrap}
+.dark{background:#0e1116;color:#eef1f5}
+.dark .lead{color:#9aa3b2}
+.weeks{display:grid;gap:8px}
+.wk{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center}
+.wk div{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:600;color:#fff}
+.note{font-size:13px;color:var(--mute)}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:0}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}.st{flex-basis:84px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Claude Code course</h1>
+    <p class="lead">Nineteen modules from zero to advanced, made for you on Windows 11. Follow the line from left to right. Click a station to open its module: every lesson is explained in plain words, with examples you can copy and a step-by-step exercise.</p>
+   </div>
+   <div class="meter" aria-live="polite">
+    <b id="pct">0%</b> <span id="cnt" class="lead"></span>
+    <div class="bar"><i id="fill"></i></div>
+   </div>
+  </div>
+  <div class="map" id="map"></div>
+ </div>
+</header>
+
+<main class="band detail" id="detail"><div class="wrap" id="dwrap"></div></main>
+
+<section class="band dark" id="cheat">
+ <div class="wrap">
+  <h2>Cheat sheet</h2>
+  <p class="lead">The commands and keys you'll use every day. Names can change between versions, so check <code>/help</code> if one looks different.</p>
+  <div class="grid2">
+   <div><h3>Slash commands</h3><div class="scroll"><table id="slash"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody></tbody></table></div></div>
+   <div><h3>Keys and terminal</h3><div class="scroll"><table id="keys"><thead><tr><th>Key or command</th><th>What it does</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Eight weeks, one hour a day</h2>
+  <p class="lead">A suggested pace. Go faster through what you already know.</p>
+  <div class="weeks" id="weeks"></div>
+  <p style="margin-top:20px"><button class="reset" id="reset" type="button">Clear all my ticks</button> <span class="note">Your ticks are saved only in this browser.</span></p>
+ </div>
+</section>
+
+<script src="course.js"></script>
+<script>
+{
+const PH=[
+ {n:"Start",d:"Modules 0 to 3",c:"var(--red)"},
+ {n:"Work well",d:"Modules 4 to 8",c:"var(--blue)"},
+ {n:"Extend",d:"Modules 9 to 14",c:"var(--amber)"},
+ {n:"Ship",d:"Modules 15 to 18",c:"var(--green)"}
+];
+const M=window.COURSE||[];
+const SL=[["/help","All commands"],["/init","Create CLAUDE.md"],["/memory","Edit memory files"],["/clear","Start a fresh conversation"],["/compact","Summarise to free context"],["/context","Show context use"],["/model","Change model"],["/resume","Reopen an old session"],["/rewind","Undo to a checkpoint"],["/permissions","Allow and deny rules"],["/config","Settings"],["/agents","Subagents"],["/hooks","Hooks"],["/mcp","MCP servers"],["/plugin","Plugins"],["/usage","Plan usage"],["/code-review","Review your changes"]];
+const KY=[["Esc","Stop Claude"],["Esc Esc","Rewind to an earlier point"],["Shift+Tab","Cycle permission modes"],["Up arrow","Earlier prompts"],["@file","Mention a file"],["!command","Run a shell command yourself"],["claude -c","Continue the last session"],["claude -p","Run once, headless"],["claude doctor","Check the install"]];
+const WK=[[0,"Modules 0 to 3",0],[1,"Modules 4 to 6",1],[2,"Modules 7 to 9",1],[3,"Modules 10 to 11",2],[4,"Modules 12 to 13",2],[5,"Modules 14 to 16",3],[6,"Module 17",3],[7,"Module 18",3]];
+const COL=["#e6261f","#0a5cff","#c98a00","#00a05a"];
+const KEY="ccc-progress-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ids=i=>[...M[i].l.map((_,j)=>"m"+i+"-l"+j),"m"+i+"-ex"];
+const doneM=i=>ids(i).every(k=>st[k]);
+let sel=0;
+const fromHash=()=>{const m=/^#module-(\d+)$/.exec(location.hash);if(m&&+m[1]<M.length)sel=+m[1]};
+function drawMap(){
+ document.getElementById("map").innerHTML=PH.map((p,pi)=>`<div class="row"><div class="ph">${p.n}<small>${p.d}</small></div><div class="track">${
+  M.map((m,i)=>m.p!==pi?"":`<button class="st${doneM(i)?" done":""}" style="--c:${p.c}" data-i="${i}" aria-current="${i===sel}" type="button"><span class="dot">${i}</span><span class="nm">${m.s}</span></button>`).join("")}</div></div>`).join("");
+ const all=M.flatMap((_,i)=>ids(i)),n=all.filter(k=>st[k]).length;
+ document.getElementById("pct").textContent=Math.round(n/all.length*100)+"%";
+ document.getElementById("cnt").textContent=n+" of "+all.length+" lessons and exercises done";
+ document.getElementById("fill").style.width=(n/all.length*100)+"%";
+}
+const fmt=t=>t.split("\n\n").map(p=>"<p>"+esc(p).replace(/`([^`]+)`/g,"<code>$1</code>")+"</p>").join("");
+function drawDetail(){
+ const m=M[sel],c=PH[m.p].c,d=document.getElementById("detail");
+ d.style.setProperty("--c",c);
+ const ex="m"+sel+"-ex";
+ document.getElementById("dwrap").innerHTML=`
+ <div class="meta"><span>Module ${sel} of ${M.length-1}</span><span>${PH[m.p].n} phase</span><span>About ${m.h}</span><span>${m.l.length} lessons</span></div>
+ <h2>${esc(m.t)}</h2><p class="goal">${esc(m.g)}</p>
+ <div class="why"><b>Why this matters</b>${fmt(m.why)}</div>
+ <nav class="toc scroll">${m.l.map((L,j)=>`<a href="#l${j}" data-j="${j}">${j+1}. ${esc(L.t)}</a>`).join("")}</nav>
+ ${m.l.map((L,j)=>{const k="m"+sel+"-l"+j;return `<article class="lesson${st[k]?" on":""}" id="l${j}">
+  <div class="lh"><span class="ln">Lesson ${j+1}</span><h3>${esc(L.t)}</h3></div>
+  <div class="lb">${fmt(L.b)}</div>
+  ${L.e?`<div class="exm"><div class="exh"><span>Example</span><button class="cp" type="button" data-e="${j}">Copy</button></div><pre><code>${esc(L.e)}</code></pre></div>`:""}
+  <label class="dn"><input type="checkbox" id="${k}" ${st[k]?"checked":""}> I understand this lesson</label>
+ </article>`}).join("")}
+ ${m.c.length?`<h3 class="sec">Commands to try</h3><div class="cmds">${m.c.map(([cmd,why],j)=>`<div class="cmd"><code>${esc(cmd)}<small>${esc(why)}</small></code><button class="cp" type="button" data-c="${j}">Copy</button></div>`).join("")}</div>`:""}
+ <h3 class="sec">Exercise: ${esc(m.x.t)}</h3>
+ <div class="ex"><ol>${m.x.s.map(x=>"<li>"+fmt(x).replace(/^<p>|<\/p>$/g,"")+"</li>").join("")}</ol>
+ <label class="dn"><input type="checkbox" id="${ex}" ${st[ex]?"checked":""}> I've finished this exercise</label></div>
+ <div class="nav"><button type="button" id="prev" ${sel===0?"disabled":""}>Previous module</button><button type="button" id="next" ${sel===M.length-1?"disabled":""}>Next module</button></div>`;
+}
+function go(i,scroll){sel=i;history.replaceState(null,"","#module-"+i);drawMap();drawDetail();if(scroll)document.getElementById("detail").scrollIntoView({behavior:"smooth"})}
+document.getElementById("dwrap").addEventListener("click",e=>{const a=e.target.closest(".toc a");if(a){e.preventDefault();document.getElementById("l"+a.dataset.j).scrollIntoView({behavior:"smooth"})}});
+document.getElementById("map").addEventListener("click",e=>{const b=e.target.closest(".st");if(b)go(+b.dataset.i,true)});
+document.getElementById("dwrap").addEventListener("change",e=>{const t=e.target;if(t.type!=="checkbox")return;st[t.id]=t.checked;if(!t.checked)delete st[t.id];save();t.closest(".lesson")?.classList.toggle("on",t.checked);drawMap()});
+document.getElementById("dwrap").addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="prev")go(sel-1,true);else if(b.id==="next")go(sel+1,true);
+ else if(b.dataset.c||b.dataset.e){const txt=b.dataset.c?M[sel].c[+b.dataset.c][0]:M[sel].l[+b.dataset.e].e;try{await navigator.clipboard.writeText(txt);b.textContent="Copied"}catch(err){b.textContent="Select and copy"}setTimeout(()=>b.textContent="Copy",1500)}
+});
+document.getElementById("reset").addEventListener("click",e=>{const b=e.target;if(b.dataset.sure){st={};save();drawMap();drawDetail();b.textContent="Clear all my ticks";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="Click again to clear every tick"}});
+addEventListener("hashchange",()=>{fromHash();drawMap();drawDetail()});
+document.querySelector("#slash tbody").innerHTML=SL.map(([a,b])=>`<tr><td><code>${a}</code></td><td>${b}</td></tr>`).join("");
+document.querySelector("#keys tbody").innerHTML=KY.map(([a,b])=>`<tr><td><code>${esc(a)}</code></td><td>${b}</td></tr>`).join("");
+document.getElementById("weeks").innerHTML=WK.map(([w,t,p])=>`<div class="wk"><span>Week ${w+1}</span><div style="background:${COL[p]};width:${40+w*7.5}%">${t}</div></div>`).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#dwrap",M.flatMap((m,i)=>[...m.l.map((t,j)=>({Module:i+" "+m.t,Item:t.t+": "+t.b,Done:st["m"+i+"-l"+j]?"Yes":"No"})),{Module:i+" "+m.t,Item:"Exercise: "+m.x.t+". "+m.x.s.join(" "),Done:st["m"+i+"-ex"]?"Yes":"No"}])));
+fromHash();drawMap();drawDetail();
+}
+</script>
+</body>
+</html>
